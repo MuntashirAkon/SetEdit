@@ -1,7 +1,7 @@
 # SetEdit
 
 <!-- README-I18N:START -->
-**English** | [汉语](./README.zh.md)
+**English** | [汉语](./README.zh-CN.md)
 <!-- README-I18N:END -->
 
 The open source version of **4A Settings Database Editor**.
