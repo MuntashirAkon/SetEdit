@@ -1,5 +1,9 @@
 # SetEdit
 
+<!-- README-I18N:START -->
+[English](./README.md) | **汉语**
+<!-- README-I18N:END -->
+
 4A Settings Database Editor 的开源版本
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
