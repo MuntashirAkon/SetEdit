@@ -3,12 +3,12 @@ import com.android.build.OutputFile
 apply plugin: 'com.android.application'
 
 android {
-    namespace "io.github.AndrheySeven7th.seteditnext"
+    namespace "io.github.Albaniel7th.seteditnext"
     compileSdk 34
 
     defaultConfig {
-        applicationId "io.github.AndrheySeven7th.seteditnext"
-        minSdk 17
+        applicationId "io.github.Albaniel7th.seteditnext"
+        minSdk 14
         //noinspection ExpiredTargetSdkVersion
         targetSdk 37
         versionCode 7
