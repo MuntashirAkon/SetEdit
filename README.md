@@ -10,7 +10,7 @@ height="80" />](https://f-droid.org/packages/io.github.muntashirakon.setedit)
 
 By default, for your protection, Android prevents you from modifying the **SECURE** and **GLOBAL** tables. If you have Android Jellybean or later, you can remove this protection from an ADB shell using the following command:
 ```shell
-pm grant io.github.muntashirakon.setedit android.permission.WRITE_SECURE_SETTINGS
+pm grant io.github.Albaniel7th.seteditnext android.permission.WRITE_SECURE_SETTINGS
 ```
 On earlier versions, you can only remove this protection on a rooted device by installing SetEdit to the system partition.
 
