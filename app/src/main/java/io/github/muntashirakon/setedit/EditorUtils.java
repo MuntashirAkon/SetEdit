@@ -38,9 +38,13 @@ public class EditorUtils {
                 ? Manifest.permission.WRITE_SETTINGS : Manifest.permission.WRITE_SECURE_SETTINGS;
         if (SettingsType.SYSTEM_SETTINGS.equals(settingsType)) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.System.canWrite(context)) {
-                if (Boolean.TRUE.equals(Shell.isAppGrantedRoot())) {
+                if (PrivilegeUtils.hasRoot(context)) {
                     Shell.cmd("appops set " + Process.myUid() + " 23 0",
                             "appops set " + BuildConfig.APPLICATION_ID + " 23 0").exec();
+                }
+                if (PrivilegeUtils.hasShizukuPermission()) {
+                    PrivilegeUtils.executeWithShizuku("appops set " + Process.myUid() + " 23 0");
+                    PrivilegeUtils.executeWithShizuku("appops set " + BuildConfig.APPLICATION_ID + " 23 0");
                 }
                 if (!Settings.System.canWrite(context)) {
                     try {
@@ -53,8 +57,10 @@ public class EditorUtils {
                     return null;
                 }
             }
-        } else if (Boolean.TRUE.equals(Shell.isAppGrantedRoot())) {
-            Shell.cmd("pm grant " + BuildConfig.APPLICATION_ID + " " + permission).exec();
+        } else if (PrivilegeUtils.hasRoot(context)) {
+            PrivilegeUtils.executeWithRoot("pm grant " + BuildConfig.APPLICATION_ID + " " + permission);
+        } else if (PrivilegeUtils.hasShizukuPermission()) {
+            PrivilegeUtils.grantSecureSettingsWithShizuku(context);
         }
         return ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED;
     }

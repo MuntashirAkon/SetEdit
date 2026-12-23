@@ -8,8 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.core.util.Pair;
 import androidx.fragment.app.FragmentActivity;
 
-import com.topjohnwu.superuser.Shell;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -64,7 +62,7 @@ class AndroidPropertiesRecyclerAdapter extends AbsRecyclerAdapter {
 
     @Override
     public boolean canEdit() {
-        return Boolean.TRUE.equals(Shell.isAppGrantedRoot());
+        return PrivilegeUtils.hasRoot(context);
     }
 
     @Override

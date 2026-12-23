@@ -1,10 +1,24 @@
 # SetEdit-Next
 
-The open source version of **4A Settings Database Editor**.
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="SetEdit-Next app icon" width="144" />
+</p>
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-alt="Get it on F-Droid"
-height="80" />](https://f-droid.org/packages/io.github.muntashirakon.setedit)
+<p align="center">The open source version of <strong>4A Settings Database Editor</strong>.</p>
+
+## Access modes
+
+SetEdit-Next now presents one unified access experience for:
+
+- **Root** access through libsu
+- **Shizuku** permission and shell execution
+- **ADB** using `WRITE_SECURE_SETTINGS`
+
+Open **Settings** to choose an access method or copy the appropriate ADB permission command.
+
+The main interface has swipeable **Home**, **Terminal**, and **Settings** tabs. Terminal commands execute only after tapping Execute and require the selected Root or Shizuku access; ADB permission alone cannot provide an in-app shell.
+
+Settings links to the GitHub repository and issue tracker. The app checks GitHub Releases on launch (at most once a day) and shows an in-app prompt when a newer release is available.
 
 **WARNING:** I do not guarantee that problems caused by the improper use of this utility can be fixed, and we are unable to help you with any such problems. We support only this app, not your device's system software. Settings Database Editor (SetEdit) is invaluable if you need it, but if you're not careful you're very likely to mess something up.
 

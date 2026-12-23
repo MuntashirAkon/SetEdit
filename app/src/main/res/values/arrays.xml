@@ -14,10 +14,4 @@
         <item>@string/create_new_shortcut</item>
         <item>@string/add_to_existing_shortcuts</item>
     </string-array>
-    <string-array name="theme_options">
-        <item>@string/theme_system</item>
-        <item>@string/theme_day</item>
-        <item>@string/theme_night</item>
-        <item>@string/theme_battery</item>
-    </string-array>
 </resources>

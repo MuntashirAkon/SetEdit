@@ -2,12 +2,14 @@ package io.github.muntashirakon.setedit;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.Window;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.google.android.material.color.DynamicColors;
 import com.topjohnwu.superuser.Shell;
@@ -26,7 +28,10 @@ public class App extends Application {
         super.onCreate();
         DynamicColors.applyToActivitiesIfAvailable(this);
         registerActivityLifecycleCallbacks(new ActivityAppearanceCallback());
-        Shell.getShell();
+        if ("root".equals(getSharedPreferences("prefs", MODE_PRIVATE)
+                .getString(PrivilegeUtils.PREF_ACCESS_MODE, null))) {
+            Shell.getShell();
+        }
     }
 
     public static class ActivityAppearanceCallback implements Application.ActivityLifecycleCallbacks {
@@ -34,6 +39,12 @@ public class App extends Application {
         public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
             Window window = activity.getWindow();
             WindowCompat.setDecorFitsSystemWindows(window, false);
+            boolean isNightMode = (activity.getResources().getConfiguration().uiMode
+                    & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            WindowInsetsControllerCompat insetsController =
+                    new WindowInsetsControllerCompat(window, window.getDecorView());
+            insetsController.setAppearanceLightStatusBars(!isNightMode);
+            insetsController.setAppearanceLightNavigationBars(!isNightMode);
         }
 
         @Override
