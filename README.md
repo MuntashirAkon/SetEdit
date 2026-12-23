@@ -1,4 +1,4 @@
-# SetEdit
+# SetEdit-Next
 
 The open source version of **4A Settings Database Editor**.
 
