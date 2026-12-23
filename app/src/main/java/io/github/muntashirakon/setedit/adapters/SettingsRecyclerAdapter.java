@@ -210,7 +210,10 @@ public class SettingsRecyclerAdapter extends AbsRecyclerAdapter {
                         }
                         if (mCursor.moveToFirst()) {
                             do {
-                                if (mCursor.getString(1).toLowerCase(Locale.ROOT).contains(constraint)) {
+                                String name = mCursor.getString(1);
+                                String value = mCursor.getString(2);
+                                if ((name != null && name.toLowerCase(Locale.ROOT).contains(constraint))
+                                        || (value != null && value.toLowerCase(Locale.ROOT).contains(constraint))) {
                                     matchedPositions.add(mCursor.getPosition());
                                 }
                             } while (mCursor.moveToNext());

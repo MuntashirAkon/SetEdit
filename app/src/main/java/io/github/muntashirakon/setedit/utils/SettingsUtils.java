@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import com.topjohnwu.superuser.Shell;
 
 import io.github.muntashirakon.setedit.EditorUtils;
+import io.github.muntashirakon.setedit.PrivilegeUtils;
 import io.github.muntashirakon.setedit.SettingsType;
 
 public final class SettingsUtils {
@@ -29,11 +30,17 @@ public final class SettingsUtils {
     @NonNull
     public static ActionResult delete(@NonNull Context context, @SettingsType String settingsType,
                                       @NonNull String keyName) {
-        if (Boolean.TRUE.equals(Shell.isAppGrantedRoot())) {
-            Shell.Result result = Shell.cmd("settings delete " + settingsType + " " + keyName).exec();
+        if (PrivilegeUtils.hasRoot(context)) {
+            Shell.Result result = Shell.cmd(
+                    "settings delete " + settingsType + " " + shellQuote(keyName)).exec();
             ActionResult r = new ActionResult(ActionResult.TYPE_DELETE, result.isSuccess());
             r.setLogs(TextUtils.join("\n", result.getErr()));
             return r;
+        }
+        if (PrivilegeUtils.hasShizukuPermission()) {
+            boolean success = PrivilegeUtils.executeWithShizuku(
+                    "settings delete " + settingsType + " " + shellQuote(keyName));
+            return new ActionResult(ActionResult.TYPE_DELETE, success);
         }
         Boolean isGranted = EditorUtils.checkSettingsPermission(context, settingsType);
         if (isGranted == null) return new ActionResult(ActionResult.TYPE_DELETE, false);
@@ -58,11 +65,17 @@ public final class SettingsUtils {
     private static ActionResult updateInternal(@NonNull Context context, @SettingsType String settingsType,
                                                @NonNull String keyName, @NonNull String newValue,
                                                @ActionResult.ActionType int actionType) {
-        if (Boolean.TRUE.equals(Shell.isAppGrantedRoot())) {
-            Shell.Result result = Shell.cmd("settings put " + settingsType + " " + keyName + " \"" + newValue + "\"").exec();
+        if (PrivilegeUtils.hasRoot(context)) {
+            Shell.Result result = Shell.cmd("settings put " + settingsType + " "
+                    + shellQuote(keyName) + " " + shellQuote(newValue)).exec();
             ActionResult r = new ActionResult(actionType, result.isSuccess());
             r.setLogs(TextUtils.join("\n", result.getErr()));
             return r;
+        }
+        if (PrivilegeUtils.hasShizukuPermission()) {
+            boolean success = PrivilegeUtils.executeWithShizuku(
+                    "settings put " + settingsType + " " + shellQuote(keyName) + " " + shellQuote(newValue));
+            return new ActionResult(actionType, success);
         }
         Boolean isGranted = EditorUtils.checkSettingsPermission(context, settingsType);
         if (isGranted == null) return new ActionResult(actionType, false);
@@ -83,5 +96,10 @@ public final class SettingsUtils {
             r.setLogs(th.getMessage());
             return r;
         }
+    }
+
+    @NonNull
+    private static String shellQuote(@NonNull String value) {
+        return "'" + value.replace("'", "'\"'\"'") + "'";
     }
 }

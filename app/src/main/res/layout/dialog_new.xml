@@ -34,6 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:hint="@string/value"
+            android:layout_marginTop="12dp"
             app:hintAnimationEnabled="true"
             app:hintEnabled="true">
 
